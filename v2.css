@@ -75,7 +75,7 @@ h2 {font:700 44px/50px var(--heading);letter-spacing:normal}
 .dish .add span {display:inline}
 .dish .add svg {display:none}
 .all-menu {display:flex;width:fit-content;margin:42px auto 0}
-#catalog {margin:0;scroll-margin:0}
+#catalog {margin-block:0;scroll-margin:0}
 #catalog:not(:target),body:has(#catalog:target) main > :is(.hero,.popular,.services,.order-online) {display:none}
 .history img {border-radius:16px;margin-bottom:22px}
 .history p {margin-bottom:14px}
