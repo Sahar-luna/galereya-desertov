@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Галерея десертов — торты и пирожные в Шахтах</title>
+  <meta name="description" content="Торты на заказ, пирожные, выпечка и шоколад от семейной кондитерской «Галерея десертов». Доставка по Шахтам и самовывоз на Красинской, 20.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="v2.css">
+  <script src="catalog.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="v2.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C10 19.2 2 14 2 8.3 2 3 8.1.9 12 6 15.9.9 22 3 22 8.3 22 14 14 19.2 12 21Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.9 7.4h12.2c1 0 1.7.7 1.8 1.7l1 10.2a2.2 2.2 0 0 1-2.2 2.4H5.3a2.2 2.2 0 0 1-2.2-2.4l1-10.2a1.8 1.8 0 0 1 1.8-1.7Z"/><path d="M8.3 9.7V6a3.7 3.7 0 0 1 7.4 0v3.7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h15"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 3v18m-4-4 4 4 4-4M17 21V3m-4 4 4-4 4 4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><ellipse cx="12" cy="18.7" rx="8" ry="3.4"/></symbol>
+  </svg>
+  <a class="skip" href="#catalog">К каталогу</a>
+  <header class="header">
+    <div class="wrap topbar">
+      <button class="icon-button mobile-menu" data-open="menu" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
+      <a href="#top" class="wordmark">галерея десертов<small>семейная кондитерская</small></a>
+      <nav class="navigation" aria-label="Основное меню">
+        <div class="catalog-nav">
+          <button id="catalog-toggle" aria-expanded="false" aria-controls="categories">Меню</button>
+          <div id="categories" hidden></div>
+        </div>
+        <button data-open="shops">Кондитерские</button>
+        <a href="#catalog" data-cat="custom">Торты на заказ</a>
+        <button data-open="delivery">Доставка</button>
+        <a href="#contacts">Контакты</a>
+        <button data-open="story">О нас</button>
+      </nav>
+      <div class="actions">
+        <button class="city" data-open="shops"><svg><use href="#i-pin"/></svg>Шахты</button>
+        <button class="icon-button search-top" data-open="search" aria-label="Поиск"><svg><use href="#i-search"/></svg></button>
+        <button class="icon-button saved-top" data-open="saved" aria-label="Избранное"><svg><use href="#i-heart"/></svg><span id="saved-count" hidden></span></button>
+        <button class="basket" data-open="cart" aria-label="Корзина"><svg><use href="#i-bag"/></svg><span id="basket-total"></span></button>
+        <a class="login" href="https://www.галереядесертов.рф/personal/" target="_blank" rel="noopener" aria-label="Войти на сайте кондитерской"><svg><use href="#i-user"/></svg><span>Войти</span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1 class="sr-only">Галерея десертов в Шахтах</h1>
+    <section class="hero" aria-label="Предложения кондитерской" aria-roledescription="Карусель">
+      <div class="slides">
+        <a class="slide holiday" href="#catalog" data-cat="tort">
+          <img src="assets/winter.webp" fetchpriority="high" alt="Новогодние десерты — выбрать торт">
+        </a>
+        <a class="slide custom-cakes" href="#catalog" data-cat="custom" hidden>
+          <img src="assets/hero.webp" alt="">
+          <span>Торты<br>на заказ</span>
+        </a>
+        <a class="slide bakery" href="#catalog" data-cat="vyp" hidden>
+          <img src="assets/bake.webp" alt="">
+          <span>Свежая<br>выпечка</span>
+        </a>
+        <a class="slide sweets" href="#catalog" data-cat="choc" hidden>
+          <img src="assets/truffle.webp" alt="">
+          <span>Шоколад<br>в подарок</span>
+        </a>
+        <a class="slide desserts" href="#catalog" data-cat="pir" hidden>
+          <img src="assets/featured/910.webp" alt="">
+          <span>Пирожные<br>к чаю</span>
+        </a>
+      </div>
+      <div class="pagination">
+        <button data-index="0" aria-label="Новогодние десерты" aria-current="true"></button>
+        <button data-index="1" aria-label="Торты на заказ"></button>
+        <button data-index="2" aria-label="Выпечка"></button>
+        <button data-index="3" aria-label="Шоколад"></button>
+        <button data-index="4" aria-label="Пирожные"></button>
+      </div>
+      <button class="rotation" aria-label="Остановить смену баннеров"></button>
+    </section>
+    <section class="wrap popular" aria-labelledby="popular-title">
+      <h2 id="popular-title">Популярное</h2>
+      <div id="picks" class="products"></div>
+      <a class="all-menu outline" href="#catalog" data-cat="all">Всё меню</a>
+    </section>
+    <section class="wrap catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-top">
+        <h2 id="catalog-title">Меню</h2>
+        <label class="sorting"><svg><use href="#i-sort"/></svg>
+          <select aria-label="Сортировка" id="sort">
+            <option value="default">По умолчанию</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+            <option value="stock">Сначала в наличии</option>
+          </select>
+        </label>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Разделы каталога"></div>
+      <div class="filters subfilters" id="subfilters" role="group" aria-label="Виды заказных тортов" hidden></div>
+      <div id="listing" class="products"></div>
+      <button class="outline" id="more">Показать ещё</button>
+      <p class="catalog-note">Цены интернет-магазина могут отличаться от цен в кондитерских.</p>
+    </section>
+    <section class="order-online">
+      <div class="wrap">
+        <div>
+          <h2>Закажите десерты<br>с телефона</h2>
+          <p>Соберите заказ на сайте и выберите доставку по Шахтам или самовывоз.</p>
+          <a href="#catalog" data-cat="all">Открыть меню</a>
+        </div>
+        <div class="phones" aria-hidden="true">
+          <img src="assets/phone-menu.jpg" loading="lazy" alt="">
+          <img src="assets/phone-item.jpg" loading="lazy" alt="">
+        </div>
+      </div>
+    </section>
+    <section class="wrap services">
+      <h2>Наши сервисы</h2>
+      <div class="service-list">
+        <article>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path class="blob" d="M10 64Q5 6 35 5T89 17Q105 61 73 85T10 64"/>
+            <path d="M24 34h45v48H24zM33 40V28a13 13 0 0 1 26 0v12M41 34v-5a13 13 0 0 1 26 0v5"/>
+            <path class="orange" d="M60 34h9v48h-9z"/>
+          </svg>
+          <h3>Доставка курьером</h3>
+          <p>Доставим заказ по Шахтам за 500 ₽. <button data-open="delivery">Условия доставки</button></p>
+        </article>
+        <article>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path class="blob" d="M5 65Q1 37 38 12T92 36Q106 84 67 88T5 65"/>
+            <path d="M43 80Q16 55 16 36a27 27 0 0 1 54 0q0 9-8 21"/><circle cx="43" cy="36" r="13"/>
+            <circle cx="71" cy="70" r="17" class="orange"/><path d="M71 61v10l6 4"/>
+          </svg>
+          <h3>Время доставки</h3>
+          <p>Каждый день с 9:00 до 17:00. Удобное время согласуем по телефону.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path class="blob" d="M9 39Q1 11 53 6T96 53Q83 96 54 92T9 39"/>
+            <path d="M48 74H19V49l10-32h42l8 26M41 27h17a4 4 0 0 1 0 8H41a4 4 0 0 1 0-8"/>
+            <path class="orange" d="M53 51h15l20 19-15 15-20-19z"/><circle cx="62" cy="60" r="1"/>
+          </svg>
+          <h3>Самовывоз</h3>
+          <p>Заберите заказ на Красинской, 20 с 8:00 до 20:00. <button data-open="shops">Магазин на карте</button></p>
+        </article>
+      </div>
+      <div class="stories">
+        <a href="#catalog" data-cat="custom"><img src="assets/products/1058.webp" alt="" loading="lazy"><span>Торты на заказ <svg><use href="#i-arrow"/></svg></span></a>
+        <button data-open="story"><img src="assets/shop.webp" alt="" loading="lazy"><span>О кондитерской <svg><use href="#i-arrow"/></svg></span></button>
+      </div>
+    </section>
+    <template id="history">
+    <section class="history">
+      <img src="assets/shop.webp" loading="lazy" alt="Десерты, шоколад и упаковка «Галереи десертов»">
+      <div>
+        <p>Больше двадцати лет назад семья Нерсесян открыла в посёлке Красина небольшой кондитерский цех «Вдохновение». Всё началось с тортов.</p>
+        <p>Со временем к ним добавились пирожные, рулеты, макарон и конфеты из бельгийского шоколада. С 2016 года мы работаем под именем «Галерея десертов».</p>
+        <button class="text-link" data-open="shops">Наши магазины <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+    </template>
+  </main>
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a href="#top" class="wordmark">галерея десертов<small>семейная кондитерская</small></a></div>
+        <div><h3>Стол заказов</h3><a href="tel:+78636268761">+7 (8636) 26-87-61</a><span>Ежедневно с 8:00 до 19:30</span><a href="mailto:vdohnovenie_sh@mail.ru">vdohnovenie_sh@mail.ru</a></div>
+        <div><h3>Самовывоз</h3><a href="https://yandex.ru/maps/?text=Шахты,+Красинская,+20" target="_blank" rel="noopener">Шахты, ул. Красинская, 20</a><span>Ежедневно с 8:00 до 20:00</span><button data-open="shops">Все магазины</button></div>
+        <div><h3>Покупателям</h3><button data-open="delivery">Доставка и оплата</button><button data-open="story">О кондитерской</button><a href="https://vk.com/club221534844" target="_blank" rel="noopener">ВКонтакте</a></div>
+      </div>
+      <div class="copyright"><span>© 2026 Галерея десертов</span><span>Офис и производство · Шахты, ул. Красинская, 18В</span></div>
+    </div>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-top">
+      <button class="icon-button back" data-action="back" aria-label="Назад" hidden><svg><use href="#i-next"/></svg></button>
+      <h2 id="panel-title"></h2>
+      <button class="icon-button" data-action="close" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="panel-body"></div>
+  </dialog>
+  <div class="notification" role="status"></div>
+</body>
+</html>
